@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fungsi Komposisi & Invers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="logo">f ∘ g</div>
+    <ul class="top-nav-links">
+      <li><a href="#" class="active" onclick="switchTopic('komposisi', this); return false;">Fungsi Komposisi</a></li>
+      <li><a href="#" onclick="switchTopic('invers', this); return false;">Fungsi Invers</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <p class="hero-kelas">Matematika — Kelas XI</p>
+    <h1>Fungsi Komposisi<br><em>& Invers</em></h1>
+  </header>
+
+  <div class="main-wrapper">
+
+    <aside class="side-nav">
+      <div class="side-nav-sticky">
+
+        <div id="sidenav-komposisi">
+          <p class="side-nav-title">Komposisi</p>
+          <ul class="side-nav-list">
+            <li><a href="#" class="active" onclick="switchSub('k-overview', this, 'komposisi'); return false;">Ikhtisar</a></li>
+            <li><a href="#" onclick="switchSub('k-pengertian', this, 'komposisi'); return false;">Pengertian Fungsi</a></li>
+            <li><a href="#" onclick="switchSub('k-komposisi', this, 'komposisi'); return false;">Fungsi Komposisi</a></li>
+            <li><a href="#" onclick="switchSub('k-contoh', this, 'komposisi'); return false;">Contoh Soal</a></li>
+            <li><a href="#" onclick="switchSub('k-sifat', this, 'komposisi'); return false;">Sifat-sifat</a></li>
+            <li><a href="#" onclick="switchSub('k-penerapan-k', this, 'komposisi'); return false;">Penerapan</a></li>
+          </ul>
+        </div>
+
+        <div id="sidenav-invers" style="display:none;">
+          <p class="side-nav-title">Invers</p>
+          <ul class="side-nav-list">
+            <li><a href="#" class="active" onclick="switchSub('i-overview', this, 'invers'); return false;">Ikhtisar</a></li>
+            <li><a href="#" onclick="switchSub('i-pengertian', this, 'invers'); return false;">Pengertian Invers</a></li>
+            <li><a href="#" onclick="switchSub('i-rumus', this, 'invers'); return false;">Rumus & Langkah</a></li>
+            <li><a href="#" onclick="switchSub('i-contoh', this, 'invers'); return false;">Contoh Soal</a></li>
+            <li><a href="#" onclick="switchSub('i-syarat', this, 'invers'); return false;">Syarat Fungsi</a></li>
+            <li><a href="#" onclick="switchSub('i-hubungan', this, 'invers'); return false;">Hubungan Komposisi</a></li>
+            <li><a href="#" onclick="switchSub('i-penerapan-i', this, 'invers'); return false;">Penerapan</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- ===== KOMPOSISI ===== -->
+
+      <section class="content-section active" id="k-overview" data-topic="komposisi">
+        <h2>Fungsi Komposisi</h2>
+        <p>Topik ini membahas cara menggabungkan dua fungsi atau lebih menjadi satu fungsi baru. Pilih sub-topik di panel kiri untuk mulai belajar.</p>
+        <div class="divider"></div>
+        <div class="overview-grid">
+          <a class="ov-item" href="#" onclick="switchSub('k-pengertian', null, 'komposisi'); return false;">
+            <span class="ov-num">01</span>
+            <h3>Pengertian Fungsi</h3>
+            <p>Domain, kodomain, dan cara kerja fungsi dasar.</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('k-komposisi', null, 'komposisi'); return false;">
+            <span class="ov-num">02</span>
+            <h3>Fungsi Komposisi</h3>
+            <p>Pengertian dan rumus (f∘g)(x) = f(g(x)).</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('k-contoh', null, 'komposisi'); return false;">
+            <span class="ov-num">03</span>
+            <h3>Contoh Soal</h3>
+            <p>Latihan menghitung komposisi dua fungsi langkah demi langkah.</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('k-sifat', null, 'komposisi'); return false;">
+            <span class="ov-num">04</span>
+            <h3>Sifat-sifat</h3>
+            <p>Tidak komutatif, asosiatif, dan fungsi identitas.</p>
+          </a>
+        </div>
+        <div class="formula-block">( f ∘ g )(x) = f( g(x) )</div>
+      </section>
+
+      <section class="content-section" id="k-pengertian" data-topic="komposisi">
+        <h2>Pengertian Fungsi</h2>
+        <p>Fungsi adalah aturan yang memasangkan setiap anggota himpunan asal <strong>(domain)</strong> dengan tepat satu anggota himpunan tujuan <strong>(kodomain)</strong>.</p>
+        <p>Artinya, setiap input <code>x</code> di domain hanya boleh menghasilkan <em>satu</em> output di kodomain.</p>
+        <div class="divider"></div>
+        <h3>Contoh</h3>
+        <p>Jika <code>f(x) = 2x + 3</code>, maka untuk <code>x = 2</code>:</p>
+        <div class="formula-block">f(2) = 2(2) + 3 = 4 + 3 = 7</div>
+        <div class="divider"></div>
+        <h3>Komponen Fungsi</h3>
+        <div class="term-list">
+          <div class="term-item">
+            <span class="term-label">Domain</span>
+            <span class="term-desc">Himpunan semua nilai x yang boleh dimasukkan ke dalam fungsi.</span>
+          </div>
+          <div class="term-item">
+            <span class="term-label">Kodomain</span>
+            <span class="term-desc">Himpunan semua nilai yang mungkin menjadi hasil fungsi.</span>
+          </div>
+          <div class="term-item">
+            <span class="term-label">Range</span>
+            <span class="term-desc">Himpunan nilai hasil yang benar-benar dicapai oleh fungsi.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="k-komposisi" data-topic="komposisi">
+        <h2>Fungsi Komposisi</h2>
+        <p>Fungsi komposisi adalah <strong>penggabungan dua fungsi atau lebih</strong> sehingga menghasilkan fungsi baru.</p>
+        <p>Jika terdapat fungsi <code>f(x)</code> dan <code>g(x)</code>, maka:</p>
+        <div class="formula-block">( f ∘ g )(x) = f( g(x) )</div>
+        <p>Fungsi <strong>g dikerjakan terlebih dahulu</strong>, kemudian hasilnya dimasukkan ke fungsi f.</p>
+        <div class="divider"></div>
+        <h3>Cara Kerja Komposisi</h3>
+        <ol class="step-list">
+          <li>Hitung nilai <code>g(x)</code> terlebih dahulu.</li>
+          <li>Masukkan hasil <code>g(x)</code> sebagai input untuk <code>f</code>.</li>
+          <li>Hasilnya adalah <code>(f∘g)(x)</code>.</li>
+        </ol>
+        <div class="divider"></div>
+        <h3>Perhatikan Urutan</h3>
+        <p>Notasi <code>f∘g</code> berarti "f setelah g" — g dikerjakan duluan. Ini berbeda dengan <code>g∘f</code> yang berarti "g setelah f".</p>
+      </section>
+
+      <section class="content-section" id="k-contoh" data-topic="komposisi">
+        <h2>Contoh Soal Fungsi Komposisi</h2>
+        <div class="soal-box">
+          <p class="soal-label">Soal</p>
+          <p>Diketahui:</p>
+          <div class="formula-block small">f(x) = 2x + 1</div>
+          <div class="formula-block small">g(x) = x²</div>
+          <p style="margin-top: 0.75rem;">Tentukan <code>(f∘g)(x)</code>!</p>
+        </div>
+        <div class="divider"></div>
+        <h3>Penyelesaian</h3>
+        <ol class="step-list">
+          <li>Karena <code>(f∘g)(x) = f(g(x))</code>, ganti semua <code>x</code> pada <code>f(x)</code> dengan <code>g(x) = x²</code>.</li>
+          <li><code>(f∘g)(x) = f(x²) = 2(x²) + 1</code></li>
+          <li>Sederhanakan.</li>
+        </ol>
+        <div class="formula-block">( f ∘ g )(x) = 2x² + 1</div>
+        <div class="divider"></div>
+        <div class="soal-box">
+          <p class="soal-label">Soal Lanjutan — Nilai Tertentu</p>
+          <p>Hitung <code>(f∘g)(3)</code> menggunakan fungsi di atas.</p>
+        </div>
+        <ol class="step-list" style="margin-top: 1rem;">
+          <li>Hitung <code>g(3) = 3² = 9</code></li>
+          <li>Masukkan ke f: <code>f(9) = 2(9) + 1 = 19</code></li>
+          <li class="hasil"><code>(f∘g)(3) = 19</code></li>
+        </ol>
+      </section>
+
+      <section class="content-section" id="k-sifat" data-topic="komposisi">
+        <h2>Sifat-sifat Fungsi Komposisi</h2>
+        <div class="sifat-list">
+          <div class="sifat-item">
+            <h3>1. Tidak Komutatif</h3>
+            <p>Urutan fungsi memengaruhi hasil. Menukar posisi fungsi umumnya menghasilkan nilai yang berbeda.</p>
+            <div class="formula-block small">f∘g ≠ g∘f</div>
+          </div>
+          <div class="sifat-item">
+            <h3>2. Asosiatif</h3>
+            <p>Pengelompokan urutan komposisi tidak memengaruhi hasil akhir.</p>
+            <div class="formula-block small">(f∘g)∘h = f∘(g∘h)</div>
+          </div>
+          <div class="sifat-item">
+            <h3>3. Fungsi Identitas</h3>
+            <p>Ada fungsi identitas <code>I(x) = x</code> yang jika dikomposisikan dengan fungsi apapun menghasilkan fungsi itu sendiri.</p>
+            <div class="formula-block small">( f ∘ I )(x) = f(x)&nbsp;&nbsp;&nbsp;dan&nbsp;&nbsp;&nbsp;( I ∘ f )(x) = f(x)</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <h3>Contoh: Membuktikan Tidak Komutatif</h3>
+        <p>Dengan <code>f(x) = 2x+1</code> dan <code>g(x) = x²</code>:</p>
+        <div class="formula-block small">(f∘g)(x) = 2x² + 1</div>
+        <div class="formula-block small">(g∘f)(x) = (2x+1)² = 4x² + 4x + 1</div>
+        <p>Hasilnya berbeda, terbukti <code>f∘g ≠ g∘f</code>.</p>
+      </section>
+
+      <section class="content-section" id="k-penerapan-k" data-topic="komposisi">
+        <h2>Penerapan Fungsi Komposisi</h2>
+        <p>Fungsi komposisi banyak diterapkan dalam kehidupan sehari-hari, terutama ketika satu proses bergantung pada proses lainnya.</p>
+        <div class="divider"></div>
+        <div class="terapan-list">
+          <div class="terapan-item">
+            <h3>Konversi Mata Uang + Pajak</h3>
+            <p>Misalkan f(x) mengubah dolar ke rupiah, dan g(x) menghitung pajak. Komposisi (g∘f)(x) mengonversi dulu lalu menghitung pajak.</p>
+          </div>
+          <div class="terapan-item">
+            <h3>Pengolahan Data Aplikasi</h3>
+            <p>Satu fungsi membaca data mentah, fungsi lain memprosesnya. Output fungsi pertama menjadi input fungsi kedua.</p>
+          </div>
+          <div class="terapan-item">
+            <h3>Sistem Nilai Akademik</h3>
+            <p>Mengonversi nilai mentah ke nilai huruf menggunakan dua fungsi yang dikomposisikan secara berurutan.</p>
+          </div>
+          <div class="terapan-item">
+            <h3>Proses Produksi Bertahap</h3>
+            <p>Setiap tahap produksi merupakan fungsi yang outputnya menjadi input tahap berikutnya.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== INVERS ===== -->
+
+      <section class="content-section" id="i-overview" data-topic="invers">
+        <h2>Fungsi Invers</h2>
+        <p>Topik ini membahas cara membalik suatu fungsi sehingga nilai awal bisa diperoleh kembali dari nilai hasilnya.</p>
+        <div class="divider"></div>
+        <div class="overview-grid">
+          <a class="ov-item" href="#" onclick="switchSub('i-pengertian', null, 'invers'); return false;">
+            <span class="ov-num">01</span>
+            <h3>Pengertian Invers</h3>
+            <p>Konsep membalik fungsi: jika f(a) = b, maka f⁻¹(b) = a.</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('i-rumus', null, 'invers'); return false;">
+            <span class="ov-num">02</span>
+            <h3>Rumus & Langkah</h3>
+            <p>4 langkah sistematis mencari fungsi invers.</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('i-contoh', null, 'invers'); return false;">
+            <span class="ov-num">03</span>
+            <h3>Contoh Soal</h3>
+            <p>Menentukan invers dari fungsi linear secara lengkap.</p>
+          </a>
+          <a class="ov-item" href="#" onclick="switchSub('i-hubungan', null, 'invers'); return false;">
+            <span class="ov-num">04</span>
+            <h3>Hubungan Komposisi</h3>
+            <p>Komposisi fungsi dan inversnya menghasilkan fungsi identitas.</p>
+          </a>
+        </div>
+        <div class="formula-block">f⁻¹( f(x) ) = x</div>
+      </section>
+
+      <section class="content-section" id="i-pengertian" data-topic="invers">
+        <h2>Pengertian Fungsi Invers</h2>
+        <p>Fungsi invers adalah <strong>fungsi yang membalik suatu fungsi</strong> sehingga nilai awal dapat diperoleh kembali dari nilai hasilnya.</p>
+        <div class="divider"></div>
+        <h3>Konsep Dasar</h3>
+        <p>Jika fungsi f memetakan nilai a ke b, maka invers f⁻¹ memetakan b kembali ke a:</p>
+        <div class="formula-block">Jika f(a) = b, maka f⁻¹(b) = a</div>
+        <div class="divider"></div>
+        <h3>Notasi</h3>
+        <p>Invers dari fungsi <code>f(x)</code> ditulis sebagai <code>f⁻¹(x)</code>.</p>
+        <p>Perhatikan: <code>f⁻¹(x) ≠ 1/f(x)</code> — tanda <code>-1</code> bukan eksponen, melainkan notasi invers.</p>
+      </section>
+
+      <section class="content-section" id="i-rumus" data-topic="invers">
+        <h2>Rumus & Langkah Mencari Invers</h2>
+        <p>Untuk mencari fungsi invers dari <code>f(x)</code>, ikuti 4 langkah berikut:</p>
+        <div class="divider"></div>
+        <ol class="step-list">
+          <li>
+            <strong>Misalkan y = f(x)</strong><br>
+            Tuliskan fungsi dengan mengganti f(x) menjadi y.
+          </li>
+          <li>
+            <strong>Tukar posisi x dan y</strong><br>
+            Ganti semua x menjadi y dan semua y menjadi x dalam persamaan.
+          </li>
+          <li>
+            <strong>Selesaikan untuk y</strong><br>
+            Jadikan y sebagai subjek persamaan (y = ...).
+          </li>
+          <li>
+            <strong>Ganti y dengan f⁻¹(x)</strong><br>
+            Tulis hasilnya dengan notasi invers yang benar.
+          </li>
+        </ol>
+        <div class="divider"></div>
+        <h3>Rumus Umum untuk Fungsi Linear</h3>
+        <p>Untuk fungsi <code>f(x) = ax + b</code>, inversnya adalah:</p>
+        <div class="formula-block">f⁻¹(x) = (x − b) / a</div>
+      </section>
+
+      <section class="content-section" id="i-contoh" data-topic="invers">
+        <h2>Contoh Soal Fungsi Invers</h2>
+        <div class="soal-box">
+          <p class="soal-label">Soal</p>
+          <p>Diketahui:</p>
+          <div class="formula-block small">f(x) = 2x + 3</div>
+          <p style="margin-top: 0.75rem;">Tentukan <code>f⁻¹(x)</code>!</p>
+        </div>
+        <div class="divider"></div>
+        <h3>Penyelesaian</h3>
+        <ol class="step-list">
+          <li>Misalkan: <code>y = 2x + 3</code></li>
+          <li>Tukar x dan y: <code>x = 2y + 3</code></li>
+          <li>Selesaikan untuk y:<br>
+            <code>x − 3 = 2y</code><br>
+            <code>y = (x − 3) / 2</code>
+          </li>
+          <li>Ganti y dengan f⁻¹(x).</li>
+        </ol>
+        <div class="formula-block">f⁻¹(x) = (x − 3) / 2</div>
+        <div class="divider"></div>
+        <h3>Verifikasi</h3>
+        <p>Komposisi f dan inversnya harus menghasilkan x:</p>
+        <div class="soal-box">
+          <p><code>f(f⁻¹(x)) = f((x−3)/2)</code></p>
+          <p><code>= 2·((x−3)/2) + 3 = (x−3) + 3 = x</code> ✓</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="i-syarat" data-topic="invers">
+        <h2>Syarat Fungsi Memiliki Invers</h2>
+        <p>Tidak semua fungsi memiliki invers. Suatu fungsi <strong>hanya memiliki invers jika fungsi tersebut bijektif</strong>.</p>
+        <div class="divider"></div>
+        <div class="term-list">
+          <div class="term-item">
+            <span class="term-label">Injektif (Satu-Satu)</span>
+            <span class="term-desc">Setiap anggota domain menghasilkan nilai yang unik/berbeda di kodomain. Jika f(a) = f(b), maka a = b.</span>
+          </div>
+          <div class="term-item">
+            <span class="term-label">Surjektif (Onto)</span>
+            <span class="term-desc">Setiap anggota kodomain dipasangkan dengan minimal satu anggota domain. Range = Kodomain.</span>
+          </div>
+          <div class="term-item">
+            <span class="term-label">Bijektif (Syarat Utama)</span>
+            <span class="term-desc">Fungsi bersifat injektif DAN surjektif sekaligus. Inilah syarat utama agar fungsi memiliki invers.</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <h3>Contoh</h3>
+        <p>Fungsi <code>f(x) = x²</code> pada domain ℝ tidak injektif karena <code>f(2) = f(-2) = 4</code>, sehingga <em>tidak memiliki invers</em> di ℝ.</p>
+        <p>Namun jika domainnya dibatasi menjadi <code>x ≥ 0</code>, fungsi tersebut menjadi injektif dan memiliki invers <code>f⁻¹(x) = √x</code>.</p>
+      </section>
+
+      <section class="content-section" id="i-hubungan" data-topic="invers">
+        <h2>Hubungan Komposisi & Invers</h2>
+        <p>Jika <code>f(x)</code> memiliki invers <code>f⁻¹(x)</code>, maka komposisi keduanya selalu menghasilkan <strong>fungsi identitas I(x) = x</strong>.</p>
+        <div class="formula-block">( f ∘ f⁻¹ )(x) = x</div>
+        <div class="formula-block" style="margin-top: 0.75rem;">( f⁻¹ ∘ f )(x) = x</div>
+        <div class="divider"></div>
+        <h3>Mengapa Ini Penting?</h3>
+        <p>Sifat ini digunakan untuk <strong>memverifikasi</strong> apakah fungsi invers yang kita hitung sudah benar. Cukup komposisikan f dan f⁻¹ — jika hasilnya x, maka penghitungan sudah benar.</p>
+        <div class="divider"></div>
+        <h3>Contoh Verifikasi</h3>
+        <p>Diketahui <code>f(x) = 3x − 6</code> dan <code>f⁻¹(x) = (x + 6) / 3</code>.</p>
+        <div class="soal-box">
+          <p><code>(f∘f⁻¹)(x) = f((x+6)/3)</code></p>
+          <p><code>= 3·((x+6)/3) − 6 = (x+6) − 6 = x</code> ✓</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="i-penerapan-i" data-topic="invers">
+        <h2>Penerapan Fungsi Invers</h2>
+        <p>Fungsi invers sangat berguna ketika kita perlu mengembalikan hasil ke nilai asalnya.</p>
+        <div class="divider"></div>
+        <div class="terapan-list">
+          <div class="terapan-item">
+            <h3>Enkripsi Sederhana</h3>
+            <p>Data dienkripsi menggunakan fungsi f. Untuk mendekripsi, digunakan invers f⁻¹ untuk mengembalikan data asli.</p>
+          </div>
+          <div class="terapan-item">
+            <h3>Konversi Suhu Dua Arah</h3>
+            <p>Fungsi <code>C = (F−32)×5/9</code> mengubah Fahrenheit ke Celsius. Inversnya mengubah Celsius ke Fahrenheit.</p>
+            <div class="formula-block small">F(c) = (9/5)c + 32</div>
+            <div class="formula-block small">F⁻¹(f) = (f − 32) × 5/9</div>
+          </div>
+          <div class="terapan-item">
+            <h3>Logistik & Harga</h3>
+            <p>Menentukan harga pokok dari harga jual yang sudah dikenai markup menggunakan fungsi invers.</p>
+          </div>
+          <div class="terapan-item">
+            <h3>Pemrosesan Sinyal</h3>
+            <p>Pemrosesan sinyal digital seringkali membutuhkan transformasi balik (invers) untuk mendapatkan sinyal asli.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KESIMPULAN -->
+      <div class="kesimpulan-card">
+        <h3>Kesimpulan</h3>
+        <ul class="kesimpulan-list">
+          <li>Fungsi komposisi adalah penggabungan dua fungsi atau lebih menjadi fungsi baru.</li>
+          <li>Notasi komposisi: <code>(f∘g)(x) = f(g(x))</code> — g dikerjakan terlebih dahulu.</li>
+          <li>Fungsi komposisi tidak bersifat komutatif, tetapi bersifat asosiatif.</li>
+          <li>Fungsi invers adalah fungsi yang membalik fungsi asal.</li>
+          <li>Fungsi invers ditulis <code>f⁻¹(x)</code> dan hanya ada jika fungsi bersifat bijektif.</li>
+          <li>Komposisi fungsi dan inversnya selalu menghasilkan fungsi identitas: <code>(f∘f⁻¹)(x) = x</code>.</li>
+        </ul>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
